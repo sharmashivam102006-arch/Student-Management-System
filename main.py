@@ -9,7 +9,8 @@ def main():
         print("\n===== Student Management System =====")
         print("1. Add Student")
         print("2. View All Students")
-        print("3. Exit")
+        print("3. Search Student")
+        print("4. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -52,8 +53,29 @@ def main():
                 for student in students:
                     print(student)
 
-
         elif choice == "3":
+            try:
+                student_id = int(input("\nEnter Student ID to search: "))
+
+                student = manager.search_student(student_id)
+
+                if student:
+                    print("\n========== STUDENT FOUND ==========")
+                    print(f"Student ID : {student.student_id}")
+                    print(f"Name       : {student.name}")
+                    print(f"Age        : {student.age}")
+                    print(f"Course     : {student.course}")
+                    print(f"Semester   : {student.semester}")
+                    print(f"CGPA       : {student.cgpa}")
+                    print(f"Email      : {student.email}")
+                    print(f"Phone      : {student.phone}")
+                else:
+                    print("\n❌ Student not found.")
+
+            except ValueError:
+                print("\n❌ Please enter a valid Student ID.")
+
+        elif choice == "4":
             print("\nThank you for using Student Management System.")
             break
 

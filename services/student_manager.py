@@ -1,4 +1,5 @@
 import json
+from models import student
 from models.student import Student
 
 
@@ -34,3 +35,14 @@ class StudentManager:
     def get_all_students(self):
         """Return all students."""
         return self.students
+    
+    def search_student(self, student_id):
+        """
+        Search a student by Student ID.
+        Returns the Student object if found, otherwise None.
+        """
+        for student in self.students:
+            if student.student_id == student_id:
+                return student
+
+        return None
