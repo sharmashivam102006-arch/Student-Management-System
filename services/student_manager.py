@@ -129,3 +129,38 @@ class StudentManager:
             if student.student_id == student_id:
                 return True
         return False
+    
+    def get_dashboard(self):
+        """
+        Return dashboard statistics.
+        """
+
+        if not self.students:
+           return None
+
+        total_students = len(self.students)
+
+        highest_cgpa = max(self.students, key=lambda student: student.cgpa)
+
+        lowest_cgpa = min(self.students, key=lambda student: student.cgpa)
+
+        average_cgpa = sum(student.cgpa for student in self.students) / total_students
+
+        average_age = sum(student.age for student in self.students) / total_students
+
+        courses = {}
+
+        for student in self.students:
+            if student.course in courses:
+                courses[student.course] += 1
+            else:
+                courses[student.course] = 1
+
+        return {
+            "total_students": total_students,
+            "highest_cgpa": highest_cgpa,
+            "lowest_cgpa": lowest_cgpa,
+            "average_cgpa": average_cgpa,
+            "average_age": average_age,
+            "courses": courses
+        }

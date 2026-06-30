@@ -15,7 +15,8 @@ def main():
         print("5. Delete Student")
         print("6. Sort Students")
         print("7. Export Students to CSV")
-        print("8. Exit")
+        print("8. Dashboard")
+        print("9. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -61,7 +62,7 @@ def main():
                 if manager.student_exists(student_id):
                     print("❌ Student ID already exists.")
                     continue
-                
+
                 student = Student(
                     student_id,
                     name,
@@ -206,6 +207,38 @@ def main():
             print("===================================")
 
         elif choice == "8":
+
+            dashboard = manager.get_dashboard()
+
+            if dashboard is None:
+                print("\nNo students available.")
+            else:
+                print("\n========== DASHBOARD ==========")
+
+                print(f"Total Students : {dashboard['total_students']}")
+
+                print(
+                    f"Highest CGPA   : {dashboard['highest_cgpa'].name} ({dashboard['highest_cgpa'].cgpa})"
+                )
+
+                print(
+                    f"Lowest CGPA    : {dashboard['lowest_cgpa'].name} ({dashboard['lowest_cgpa'].cgpa})"
+                )
+
+                print(
+                    f"Average CGPA   : {dashboard['average_cgpa']:.2f}"
+                )
+
+                print(
+                    f"Average Age    : {dashboard['average_age']:.2f}"
+                )
+
+                print("\nStudents by Course")
+
+                for course, count in dashboard["courses"].items():
+                    print(f"{course} : {count}")
+
+        elif choice == "9":
             print("\nThank you for using Student Management System.")
             break
 
