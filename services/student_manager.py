@@ -123,3 +123,9 @@ class StudentManager:
                 ])
 
         return file_path
+    
+    def student_exists(self, student_id):
+        for student in self.students:
+            if student.student_id == student_id:
+                return True
+        return False

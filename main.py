@@ -1,3 +1,4 @@
+from utils.validator import *
 from models.student import Student
 from services.student_manager import StudentManager
 
@@ -29,6 +30,38 @@ def main():
                 email = input("Email: ")
                 phone = input("Phone: ")
 
+                if not validate_student_id(student_id):
+                    print("❌ Invalid Student ID")
+                    continue
+
+                if not validate_name(name):
+                    print("❌ Name must contain at least 3 characters.")
+                    continue
+
+                if not validate_age(age):
+                    print("❌ Age must be between 16 and 35.")
+                    continue
+
+                if not validate_semester(semester):
+                    print("❌ Semester must be between 1 and 8.")
+                    continue
+
+                if not validate_cgpa(cgpa):
+                    print("❌ CGPA must be between 0 and 10.")
+                    continue
+
+                if not validate_email(email):
+                    print("❌ Invalid Email Address.")
+                    continue
+
+                if not validate_phone(phone):
+                    print("❌ Phone Number must contain exactly 10 digits.")
+                    continue
+                
+                if manager.student_exists(student_id):
+                    print("❌ Student ID already exists.")
+                    continue
+                
                 student = Student(
                     student_id,
                     name,
