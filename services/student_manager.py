@@ -1,4 +1,5 @@
 import json
+import csv
 from models import student
 from models.student import Student
 
@@ -86,3 +87,39 @@ class StudentManager:
             return sorted(self.students, key=lambda student: student.semester)
 
         return self.students
+    
+    def export_to_csv(self):
+        """
+        Export all students to a CSV file.
+        """
+        file_path = "exports/students.csv"
+
+        with open(file_path, mode="w", newline="", encoding="utf-8") as file:
+            writer = csv.writer(file)
+
+            # Header
+            writer.writerow([
+                "Student ID",
+                "Name",
+                "Age",
+                "Course",
+                "Semester",
+                "CGPA",
+                "Email",
+                "Phone"
+            ])
+
+            # Student Data
+            for student in self.students:
+                writer.writerow([
+                    student.student_id,
+                    student.name,
+                    student.age,
+                    student.course,
+                    student.semester,
+                    student.cgpa,
+                    student.email,
+                    student.phone
+                ])
+
+        return file_path

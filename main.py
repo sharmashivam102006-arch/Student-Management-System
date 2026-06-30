@@ -13,7 +13,8 @@ def main():
         print("4. Update Student")
         print("5. Delete Student")
         print("6. Sort Students")
-        print("7. Exit")
+        print("7. Export Students to CSV")
+        print("8. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -163,6 +164,15 @@ def main():
                 print("-" * 40)
 
         elif choice == "7":
+
+            file_path = manager.export_to_csv()
+
+            print("\n===================================")
+            print("✅ Students exported successfully!")
+            print(f"📄 File saved at: {file_path}")
+            print("===================================")
+
+        elif choice == "8":
             print("\nThank you for using Student Management System.")
             break
 
