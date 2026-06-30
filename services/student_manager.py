@@ -71,3 +71,18 @@ class StudentManager:
                 return True
 
         return False
+    
+    def sort_students(self, key):
+        """
+        Sort students based on the given key.
+        """
+        if key == "name":
+            return sorted(self.students, key=lambda student: student.name.lower())
+
+        elif key == "cgpa":
+            return sorted(self.students, key=lambda student: student.cgpa, reverse=True)
+
+        elif key == "semester":
+            return sorted(self.students, key=lambda student: student.semester)
+
+        return self.students

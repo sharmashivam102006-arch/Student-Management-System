@@ -1,12 +1,102 @@
 [
     {
         "student_id": 101,
-        "name": "shivam sharma",
-        "age": 21,
-        "course": "btech",
+        "name": "Shivam Sharma",
+        "age": 20,
+        "course": "B.Tech CSE",
         "semester": 5,
-        "cgpa": 9.0,
-        "email": "abc@gmail.com",
-        "phone": "0000000000"
+        "cgpa": 8.9,
+        "email": "shivam.sharma@example.com",
+        "phone": "9876543210"
+    },
+    {
+        "student_id": 102,
+        "name": "Aarav Verma",
+        "age": 21,
+        "course": "B.Tech AI & ML",
+        "semester": 5,
+        "cgpa": 9.4,
+        "email": "aarav.verma@example.com",
+        "phone": "9876543211"
+    },
+    {
+        "student_id": 103,
+        "name": "Priya Singh",
+        "age": 20,
+        "course": "B.Tech IT",
+        "semester": 4,
+        "cgpa": 8.5,
+        "email": "priya.singh@example.com",
+        "phone": "9876543212"
+    },
+    {
+        "student_id": 104,
+        "name": "Rahul Gupta",
+        "age": 22,
+        "course": "B.Tech ECE",
+        "semester": 6,
+        "cgpa": 7.8,
+        "email": "rahul.gupta@example.com",
+        "phone": "9876543213"
+    },
+    {
+        "student_id": 105,
+        "name": "Ananya Kapoor",
+        "age": 19,
+        "course": "B.Tech CSE",
+        "semester": 3,
+        "cgpa": 9.7,
+        "email": "ananya.kapoor@example.com",
+        "phone": "9876543214"
+    },
+    {
+        "student_id": 106,
+        "name": "Rohan Mehta",
+        "age": 21,
+        "course": "B.Tech Mechanical",
+        "semester": 5,
+        "cgpa": 8.1,
+        "email": "rohan.mehta@example.com",
+        "phone": "9876543215"
+    },
+    {
+        "student_id": 107,
+        "name": "Sneha Patel",
+        "age": 20,
+        "course": "B.Tech Civil",
+        "semester": 4,
+        "cgpa": 8.8,
+        "email": "sneha.patel@example.com",
+        "phone": "9876543216"
+    },
+    {
+        "student_id": 108,
+        "name": "Karan Malhotra",
+        "age": 22,
+        "course": "B.Tech AI & DS",
+        "semester": 6,
+        "cgpa": 9.2,
+        "email": "karan.malhotra@example.com",
+        "phone": "9876543217"
+    },
+    {
+        "student_id": 109,
+        "name": "Neha Joshi",
+        "age": 19,
+        "course": "B.Tech CSE",
+        "semester": 2,
+        "cgpa": 8.3,
+        "email": "neha.joshi@example.com",
+        "phone": "9876543218"
+    },
+    {
+        "student_id": 110,
+        "name": "Vikram Chauhan",
+        "age": 21,
+        "course": "B.Tech Electrical",
+        "semester": 5,
+        "cgpa": 7.9,
+        "email": "vikram.chauhan@example.com",
+        "phone": "9876543219"
     }
 ]

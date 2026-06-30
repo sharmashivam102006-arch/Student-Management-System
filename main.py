@@ -12,7 +12,8 @@ def main():
         print("3. Search Student")
         print("4. Update Student")
         print("5. Delete Student")
-        print("6. Exit")
+        print("6. Sort Students")
+        print("7. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -131,6 +132,37 @@ def main():
                 print("\n❌ Please enter a valid Student ID.")
 
         elif choice == "6":
+
+            print("\nSort By")
+            print("1. Name")
+            print("2. CGPA")
+            print("3. Semester")
+
+            option = input("Choose: ")
+
+            if option == "1":
+                students = manager.sort_students("name")
+
+            elif option == "2":
+                students = manager.sort_students("cgpa")
+
+            elif option == "3":
+                students = manager.sort_students("semester")
+
+            else:
+                print("Invalid Option")
+                continue
+
+            print("\n========== SORTED STUDENTS ==========\n")
+
+            for student in students:
+                print(f"ID        : {student.student_id}")
+                print(f"Name      : {student.name}")
+                print(f"Semester  : {student.semester}")
+                print(f"CGPA      : {student.cgpa}")
+                print("-" * 40)
+
+        elif choice == "7":
             print("\nThank you for using Student Management System.")
             break
 
