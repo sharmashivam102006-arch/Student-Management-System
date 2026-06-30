@@ -46,3 +46,15 @@ class StudentManager:
                 return student
 
         return None
+
+    def update_student(self, student_id, updated_student):
+        """
+        Update an existing student's details.
+        """
+        for index, student in enumerate(self.students):
+            if student.student_id == student_id:
+                self.students[index] = updated_student
+                self.save_students()
+                return True
+
+        return False

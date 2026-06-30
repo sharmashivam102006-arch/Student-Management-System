@@ -10,7 +10,8 @@ def main():
         print("1. Add Student")
         print("2. View All Students")
         print("3. Search Student")
-        print("4. Exit")
+        print("4. Update Student")
+        print("5. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -76,6 +77,45 @@ def main():
                 print("\n❌ Please enter a valid Student ID.")
 
         elif choice == "4":
+            try:
+                student_id = int(input("\nEnter Student ID to update: "))
+
+                student = manager.search_student(student_id)
+
+                if student:
+
+                    print("\nEnter New Details")
+
+                    name = input("Name: ")
+                    age = int(input("Age: "))
+                    course = input("Course: ")
+                    semester = int(input("Semester: "))
+                    cgpa = float(input("CGPA: "))
+                    email = input("Email: ")
+                    phone = input("Phone: ")
+
+                    updated_student = Student(
+                        student_id,
+                        name,
+                        age,
+                        course,
+                        semester,
+                        cgpa,
+                        email,
+                        phone
+                )
+
+                    manager.update_student(student_id, updated_student)
+
+                    print("\n✅ Student updated successfully!")
+
+                else:
+                    print("\n❌ Student not found.")
+
+            except ValueError:
+                print("\n❌ Invalid input.")
+
+        elif choice == "5":
             print("\nThank you for using Student Management System.")
             break
 
