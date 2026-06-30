@@ -1,0 +1,36 @@
+import json
+from models.student import Student
+
+
+class StudentManager:
+    def __init__(self):
+        self.file_path = "data/students.json"
+        self.students = []
+        self.load_students()
+
+    def load_students(self):
+        """Load students from JSON file."""
+        try:
+            with open(self.file_path, "r") as file:
+                data = json.load(file)
+                self.students = [Student.from_dict(student) for student in data]
+        except (FileNotFoundError, json.JSONDecodeError):
+            self.students = []
+
+    def save_students(self):
+        """Save students to JSON file."""
+        with open(self.file_path, "w") as file:
+            json.dump(
+                [student.to_dict() for student in self.students],
+                file,
+                indent=4
+            )
+
+    def add_student(self, student):
+        """Add a new student and save to JSON."""
+        self.students.append(student)
+        self.save_students()
+
+    def get_all_students(self):
+        """Return all students."""
+        return self.students

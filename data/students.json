@@ -1,0 +1,12 @@
+[
+    {
+        "student_id": 101,
+        "name": "shivam",
+        "age": 20,
+        "course": "b.tech",
+        "semester": 5,
+        "cgpa": 8.3,
+        "email": "abc@gmail.com",
+        "phone": "9876543210"
+    }
+]
