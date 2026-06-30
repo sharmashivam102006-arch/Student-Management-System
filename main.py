@@ -11,7 +11,8 @@ def main():
         print("2. View All Students")
         print("3. Search Student")
         print("4. Update Student")
-        print("5. Exit")
+        print("5. Delete Student")
+        print("6. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -116,6 +117,20 @@ def main():
                 print("\n❌ Invalid input.")
 
         elif choice == "5":
+            try:
+                student_id = int(input("\nEnter Student ID to delete: "))
+
+                deleted = manager.delete_student(student_id)
+
+                if deleted:
+                    print("\n✅ Student deleted successfully!")
+                else:
+                    print("\n❌ Student not found.")
+
+            except ValueError:
+                print("\n❌ Please enter a valid Student ID.")
+
+        elif choice == "6":
             print("\nThank you for using Student Management System.")
             break
 

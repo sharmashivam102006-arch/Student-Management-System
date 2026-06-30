@@ -58,3 +58,16 @@ class StudentManager:
                 return True
 
         return False
+    
+    def delete_student(self, student_id):
+        """
+        Delete a student by Student ID.
+        Returns True if deleted, otherwise False.
+        """
+        for student in self.students:
+            if student.student_id == student_id:
+                self.students.remove(student)
+                self.save_students()
+                return True
+
+        return False
