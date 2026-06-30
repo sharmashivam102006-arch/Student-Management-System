@@ -74,3 +74,68 @@ def display_students(students):
         )
 
     console.print(table)
+
+
+
+def display_dashboard(data):
+    if data is None:
+        error("No students found.")
+        return
+
+    table = Table(title="Dashboard")
+
+    table.add_column("Statistic", style="cyan")
+    table.add_column("Value", style="green")
+
+    table.add_row("Total Students", str(data["total_students"]))
+    table.add_row(
+        "Highest CGPA",
+        f'{data["highest_cgpa"].name} ({data["highest_cgpa"].cgpa:.2f})'
+    )
+    table.add_row(
+        "Lowest CGPA",
+        f'{data["lowest_cgpa"].name} ({data["lowest_cgpa"].cgpa:.2f})'
+    )
+    table.add_row(
+        "Average CGPA",
+        f'{data["average_cgpa"]:.2f}'
+    )
+    table.add_row(
+        "Average Age",
+        f'{data["average_age"]:.2f}'
+    )
+
+    console.print(table)
+
+    course_table = Table(title="Students by Course")
+
+    course_table.add_column("Course", style="yellow")
+    course_table.add_column("Students", justify="center")
+
+    for course, count in data["courses"].items():
+        course_table.add_row(course, str(count))
+
+    console.print(course_table)
+
+
+
+def display_student(student):
+    if student is None:
+        error("Student not found.")
+        return
+
+    table = Table(title="Student Details")
+
+    table.add_column("Field", style="cyan")
+    table.add_column("Value", style="green")
+
+    table.add_row("ID", str(student.student_id))
+    table.add_row("Name", student.name)
+    table.add_row("Age", str(student.age))
+    table.add_row("Course", student.course)
+    table.add_row("Semester", str(student.semester))
+    table.add_row("CGPA", f"{student.cgpa:.2f}")
+    table.add_row("Email", student.email)
+    table.add_row("Phone", student.phone)
+
+    console.print(table)

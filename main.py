@@ -2,6 +2,7 @@ from utils.validator import *
 from models.student import Student
 from services.student_manager import StudentManager
 from ui.display import *
+from utils.logger import logger
 
 
 def main():
@@ -68,7 +69,7 @@ def main():
                 )
 
                 manager.add_student(student)
-
+                logger.info(f"Student added: {student.name}")
                 success("Student added successfully!")
 
             except ValueError:
@@ -84,21 +85,11 @@ def main():
 
                 student = manager.search_student(student_id)
 
-                if student:
-                    print("\n========== STUDENT FOUND ==========")
-                    print(f"Student ID : {student.student_id}")
-                    print(f"Name       : {student.name}")
-                    print(f"Age        : {student.age}")
-                    print(f"Course     : {student.course}")
-                    print(f"Semester   : {student.semester}")
-                    print(f"CGPA       : {student.cgpa}")
-                    print(f"Email      : {student.email}")
-                    print(f"Phone      : {student.phone}")
-                else:
-                    error("\n❌ Student not found.")
+                display_student(student)
+                logger.info(f"Search Performed : {student_id}")
 
             except ValueError:
-                error("\n❌ Please enter a valid Student ID.")
+                error("Please enter a valid Student ID.")
 
         elif choice == "4":
             try:
@@ -130,7 +121,7 @@ def main():
                 )
 
                     manager.update_student(student_id, updated_student)
-
+                    logger.info(f"Student updated: {updated_student.name}")
                     success("Student updated successfully!")
 
                 else:
@@ -147,6 +138,7 @@ def main():
 
                 if deleted:
                     success("Student deleted successfully!")
+                    logger.info(f"Student deleted: {student_id}")
                 else:
                     error("\n❌ Student not found.")
 
@@ -185,6 +177,7 @@ def main():
 
             print("\n===================================")
             success("Students exported successfully!")
+            logger.info("CSV Exported")
             print(f"📄 File saved at: {file_path}")
             print("===================================")
 
@@ -192,35 +185,10 @@ def main():
 
             dashboard = manager.get_dashboard()
 
-            if dashboard is None:
-                error("No students available.")
-            else:
-                print("\n========== DASHBOARD ==========")
-
-                print(f"Total Students : {dashboard['total_students']}")
-
-                print(
-                    f"Highest CGPA   : {dashboard['highest_cgpa'].name} ({dashboard['highest_cgpa'].cgpa})"
-                )
-
-                print(
-                    f"Lowest CGPA    : {dashboard['lowest_cgpa'].name} ({dashboard['lowest_cgpa'].cgpa})"
-                )
-
-                print(
-                    f"Average CGPA   : {dashboard['average_cgpa']:.2f}"
-                )
-
-                print(
-                    f"Average Age    : {dashboard['average_age']:.2f}"
-                )
-
-                print("\nStudents by Course")
-
-                for course, count in dashboard["courses"].items():
-                    print(f"{course} : {count}")
+            display_dashboard(dashboard)
 
         elif choice == "9":
+            logger.info("Application closed.")
             print("\nThank you for using Student Management System.")
             break
 
